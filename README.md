@@ -19,29 +19,51 @@ In this project, I built a Windows Server 2022 homelab using VirtualBox/VMware t
 - <b>Command Line / Windows Admin Tools — server and network administration <b>
 
 
-<h2>Program walk-through:</h2>
+<h2>Network Topology walkthrough:</h2>
 
 <p align="center">
 Network Topology Diagram: <br/>
 <img width="1629" height="965" alt="network diagram virtualbox" src="https://github.com/user-attachments/assets/65d8909d-6b8b-4bec-8afe-1918bd647a47" />
 
-<br />
-This diagram shows the setup of my Active Directory homelab built in VirtualBox. The environment consists of a Windows Server 2022 Domain Controller and a Windows 11 client connected through an isolated internal network.
+
+<p>This diagram shows the setup of my Active Directory homelab built in VirtualBox. The environment consists of a Windows Server 2022 Domain Controller and a Windows 11 client connected through an isolated internal network.
 
 The Domain Controller has two network adapters: one connected to my home router for internet access via DHCP, and another connected to the internal VirtualBox network. The internal interface is configured with a static IP (172.16.0.1) and provides core services such as Active Directory Domain Services, DNS, DHCP, and NAT routing.
 
 The Windows 11 client sits on the internal network and receives its IP configuration from the Domain Controller via DHCP. It also uses the Domain Controller for DNS and internet access, simulating a basic enterprise network setup.
 
-To make the environment more realistic, I used PowerShell to automatically create over 1,000 Active Directory user accounts, demonstrating scalable user provisioning in a domain environment.
-<h2 />
-Virtual machine configurating:
-  <h2 />
-<h3/>Windows server 2022:<h3/>
-  <img width="1238" height="475" alt="image" src="https://github.com/user-attachments/assets/db418644-33a8-4478-bad5-ec7d49152b96" />
+To make the environment more realistic, I used PowerShell to automatically create over 1,000 Active Directory user accounts, demonstrating scalable user provisioning in a domain environment. </p>
+<h2>Virtual machine configurating:</h2>
 
-  
-<br/> For the windows server 2 cores , 6GB of ram and 60 GB of storage was allocated.<br/>
+<h2>Virtual Machine Configuration</h2>
 
+<h3 align="center">Windows Server 2022</h3>
+
+<p align="center">
+  <img width="1011" height="533" alt="image"
+       <img width="1013" height="534" alt="image" src="https://github.com/user-attachments/assets/3c1fc683-7f15-4704-9588-771ec6c48343" />
+ 
+</p>
+
+<h3 align="center">Windows 11 Pro</h3>
+
+<p align="center">
+<img width="1015" height="539" alt="image" src="https://github.com/user-attachments/assets/291ed2d3-4daa-4179-b4b1-1b9e835dc9a7" />
+
+</p>
+
+<h3>VM Configuration</h3>
+
+<ul>
+  <li>Windows Server 2022: 6 GB RAM, 2 CPUs, 60 GB virtual disk, NAT + Internal Network adapter</li>
+  <li>Windows 11 Pro: 6 GB RAM, 2 CPUs, 60 GB virtual disk, NAT adapter</li>
+</ul>
+
+<h3>VM Troubleshooting</h3>
+
+<p>
+During the Windows Server 2022 setup process, the virtual machine initially failed to boot into the installation environment correctly. To resolve the issue, the floppy disk was removed from the boot order and unattended installation was disabled in VirtualBox. After modifying these settings, the installer booted successfully.
+</p>
 
 
 
