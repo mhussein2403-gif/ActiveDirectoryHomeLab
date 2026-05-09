@@ -33,7 +33,6 @@ The Domain Controller has two network adapters: one connected to my home router 
 The Windows 11 client sits on the internal network and receives its IP configuration from the Domain Controller via DHCP. It also uses the Domain Controller for DNS and internet access, simulating a basic enterprise network setup.
 
 To make the environment more realistic, I used PowerShell to automatically create over 1,000 Active Directory user accounts, demonstrating scalable user provisioning in a domain environment. </p>
-<h2>Virtual machine configurating:</h2>
 
 <h2>Virtual Machine Configuration</h2>
 
@@ -56,7 +55,7 @@ To make the environment more realistic, I used PowerShell to automatically creat
 
 <ul>
   <li>Windows Server 2022: 6 GB RAM, 2 CPUs, 60 GB virtual disk, NAT + Internal Network adapter</li>
-  <li>Windows 11 Pro: 6 GB RAM, 2 CPUs, 60 GB virtual disk, NAT adapter</li>
+  <li>Windows 11 Pro: 6 GB RAM, 2 CPUs, 80 GB virtual disk, internal Network adapter</li>
 </ul>
 
 <h3>VM Troubleshooting</h3>
@@ -66,27 +65,72 @@ During the Windows Server 2022 setup process, the virtual machine initially fail
 </p>
 
 
+<h2>Setup Process</h2>
 
-<br />
-Enter the number of passes: <br/>
-<img src="https://i.imgur.com/nCIbXbg.png" height="80%" width="80%" alt="Disk Sanitization Steps"/>
-<br />
-<br />
-Confirm your selection:  <br/>
-<img src="https://i.imgur.com/cdFHBiU.png" height="80%" width="80%" alt="Disk Sanitization Steps"/>
-<br />
-<br />
-Wait for process to complete (may take some time):  <br/>
-<img src="https://i.imgur.com/JL945Ga.png" height="80%" width="80%" alt="Disk Sanitization Steps"/>
-<br />
-<br />
-Sanitization complete:  <br/>
-<img src="https://i.imgur.com/K71yaM2.png" height="80%" width="80%" alt="Disk Sanitization Steps"/>
-<br />
-<br />
-Observe the wiped disk:  <br/>
-<img src="https://i.imgur.com/AeZkvFQ.png" height="80%" width="80%" alt="Disk Sanitization Steps"/>
+<hr>
+
+<h3>1. Network Adapter Configuration</h3>
+
+<p align="center">
+  <img width="936" height="612" alt="Network Adapter Configuration"
+       src="https://github.com/user-attachments/assets/b258830e-ac0c-4356-be71-41b59cfcf649" />
 </p>
+
+<p>
+After configuring both virtual machines with the specifications shown earlier, the next step was configuring the network adapters on the Windows Server 2022 virtual machine. Each network adapter was labeled appropriately to distinguish between the external and internal connections.
+</p>
+
+<p>
+The external network adapter was left unconfigured because it automatically receives IP configuration settings from my home router through NAT. The internal network adapter, however, was manually configured with a static IP address of <code>172.16.0.1</code> and a subnet mask of <code>255.255.255.0</code>.
+</p>
+
+<p>
+The preferred DNS server was configured as <code>127.0.0.1</code>, which is the loopback address. This allows the Windows Server machine to use itself for DNS resolution after the DNS Server role is installed and configured.
+</p>
+
+<p>
+The <code>172.16.x.x</code> private IP range was intentionally selected instead of the more commonly used <code>192.168.x.x</code> range typically found in home networks. Using a separate private subnet helps isolate the lab environment from my home Wi-Fi network and prevents services such as DHCP and DNS from interfering with devices on my home network.
+</p>
+
+<hr>
+
+<h3>2. Installing Active Directory Domain Services (AD DS)</h3>
+
+<p>
+After configuring the network settings, the next step was installing Active Directory Domain Services (AD DS) on the Windows Server 2022 virtual machine. This was completed through the <strong>Server Manager</strong> dashboard by selecting the <strong>Add Roles and Features</strong> option.
+</p>
+
+<p>
+Within the installation wizard, the target server was selected before choosing the <strong>Active Directory Domain Services</strong> server role. The required features and management tools associated with AD DS were then added and installed automatically.
+</p>
+
+<p>
+Once the installation completed, a notification flag containing a yellow warning symbol appeared in the top-right corner of Server Manager. This notification provided the option to promote the server to a domain controller and begin configuring the Active Directory environment.
+</p>
+
+<br>
+
+<p align="center">
+  <img width="690" height="523" alt="AD DS Installation Step 1"
+       src="https://github.com/user-attachments/assets/b407522c-5583-404a-9005-dd843f964de1" />
+</p>
+
+<p align="center">
+  <img width="690" height="523" alt="AD DS Installation Step 2"
+       src="https://github.com/user-attachments/assets/63c2a78b-28a0-4e83-8620-3be87a3480ea" />
+</p>
+
+<p align="center">
+  <img width="690" height="523" alt="AD DS Installation Step 3"
+       src="https://github.com/user-attachments/assets/e270b317-6a19-409a-adb5-e93708f2ca2a" />
+</p>
+
+<p align="center">
+  <img width="690" height="523" alt="AD DS Installation Step 4"
+       src="https://github.com/user-attachments/assets/2b741ebd-5a82-4d95-8dfb-926ba7054107" />
+</p>
+
+
 
 <!--
  ```diff
