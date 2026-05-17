@@ -39,7 +39,7 @@ To make the environment more realistic, I used PowerShell to automatically creat
 <h3 align="center">Windows Server 2022</h3>
 
 <p align="center">
-  <img width="1011" height="533" alt="image"
+  <img width="690" height="533" alt="image"
        <img width="1013" height="534" alt="image" src="https://github.com/user-attachments/assets/3c1fc683-7f15-4704-9588-771ec6c48343" />
  
 </p>
@@ -47,7 +47,7 @@ To make the environment more realistic, I used PowerShell to automatically creat
 <h3 align="center">Windows 11 Pro</h3>
 
 <p align="center">
-<img width="1015" height="539" alt="image" src="https://github.com/user-attachments/assets/291ed2d3-4daa-4179-b4b1-1b9e835dc9a7" />
+<img width="690" height="540" alt="image" src="https://github.com/user-attachments/assets/291ed2d3-4daa-4179-b4b1-1b9e835dc9a7" />
 
 </p>
 
@@ -72,7 +72,7 @@ During the Windows Server 2022 setup process, the virtual machine initially fail
 <h3>1. Network Adapter Configuration</h3>
 
 <p align="center">
-  <img width="936" height="612" alt="Network Adapter Configuration"
+  <img width="690" height="540" alt="Network Adapter Configuration"
        src="https://github.com/user-attachments/assets/b258830e-ac0c-4356-be71-41b59cfcf649" />
 </p>
 
@@ -111,26 +111,95 @@ Once the installation completed, a notification flag containing a yellow warning
 <br>
 
 <p align="center">
-  <img width="690" height="523" alt="AD DS Installation Step 1"
+  <img width="690" height="540" alt="AD DS Installation Step 1"
        src="https://github.com/user-attachments/assets/b407522c-5583-404a-9005-dd843f964de1" />
 </p>
 
 <p align="center">
-  <img width="690" height="523" alt="AD DS Installation Step 2"
+  <img width="690" height="540" alt="AD DS Installation Step 2"
        src="https://github.com/user-attachments/assets/63c2a78b-28a0-4e83-8620-3be87a3480ea" />
 </p>
 
 <p align="center">
-  <img width="690" height="523" alt="AD DS Installation Step 3"
+  <img width="690" height="540" alt="AD DS Installation Step 3"
        src="https://github.com/user-attachments/assets/e270b317-6a19-409a-adb5-e93708f2ca2a" />
 </p>
 
 <p align="center">
-  <img width="690" height="523" alt="AD DS Installation Step 4"
+  <img width="690" height="540" alt="AD DS Installation Step 4"
        src="https://github.com/user-attachments/assets/2b741ebd-5a82-4d95-8dfb-926ba7054107" />
 </p>
 
+<h2>3. Installing and Configuring RRAS/NAT</h2>
 
+<p>
+After setting up the Domain Controller, the next step was installing <strong>Routing and Remote Access Service (RRAS)</strong> with <strong>Network Address Translation (NAT)</strong>. This allowed devices on the internal network to access the internet through the Windows Server machine.
+</p>
+
+<h3>Installing the Remote Access Role</h3>
+
+<p>
+The RRAS role was installed through <strong>Server Manager</strong> by selecting <strong>Add Roles and Features</strong>. Under the <strong>Remote Access</strong> server role, the <strong>Routing</strong> feature was selected and installed.
+</p>
+
+<p align="center">
+  <img width="690" height="540" alt="image" src="https://github.com/user-attachments/assets/7ea9af7e-ed1f-4fbf-9291-6a24f9d711ff" />
+ <img width="690" height="540" alt="image" src="https://github.com/user-attachments/assets/ed840120-84a1-4398-8c8a-c2541b79a7e5" />
+</p>
+
+<p>
+After the installation finished, the <strong>Routing and Remote Access</strong> console was opened from the <strong>Tools</strong> menu in Server Manager. The server was then configured using the setup wizard.
+</p>
+
+<p>
+Inside the setup wizard, the <strong>NAT</strong> option was selected. The external network adapter was used for internet access, while the internal adapter was used for the lab network.
+</p>
+
+<p align="center">
+
+  <img width="690" height="540" alt="image" src="https://github.com/user-attachments/assets/9c6d43eb-6dc4-4429-b8e7-a09444d0600d" />
+
+  <img width="690" height="540" alt="image" src="https://github.com/user-attachments/assets/8af12385-d0af-45f8-ad9a-45173f8e43cf" />
+
+
+</p>
+
+<p>
+After RRAS and NAT were enabled, devices connected to the internal network were able to access the internet through the Windows Server machine.
+</p>
+
+<p>
+This also allowed the Windows 11 client machine to download updates and access online resources while remaining connected to the domain environment.
+</p>
+
+
+
+<h2>4. Installing and Configuring DHCP</h2>
+<p> The next step was installing <strong>DHCP</strong> on the Windows Server 2022 machine to
+automatically assign IP addresses to devices on the internal network. </p>
+<p> The <strong>DHCP Server</strong> role was installed through <strong>Server Manager</strong>
+using the <strong>Add Roles and Features</strong> wizard. </p>
+
+<p align="center"><img width="690" height="540" alt="image" src="https://github.com/user-attachments/assets/5f3bf254-b46b-47c4-a3e5-c315227bb252" />
+
+<p> After installation, a new DHCP scope was created for the <code>172.16.0.x</code> network. The
+scope included an IP range, subnet mask, default gateway, and DNS server settings. </p>
+<p align="center"> <img width="690" height="540" alt="image" src="https://github.com/user-attachments/assets/f5c199fb-3532-4f78-82aa-0147bf38800f" />
+
+
+
+<img width="690" height="540" alt="image" src="https://github.com/user-attachments/assets/8a6ad84f-4a56-45fd-9b76-21ad85eccdd9" />
+
+<img width="690" height="540" alt="image" src="https://github.com/user-attachments/assets/6914ec31-713f-44e0-b83a-0c4936f5d245" />
+<img width="690" height="540" alt="image" src="https://github.com/user-attachments/assets/e6fc9be6-909d-4c93-b6b0-5c9278e88b0b" />
+<img width="690" height="540" alt="image" src="https://github.com/user-attachments/assets/a7028408-857e-4d88-adea-1651d62a7f7b" />
+
+
+
+
+
+<p> Once DHCP was configured, the Windows 11 client machine automatically received its network
+configuration from the Domain Controller and was able to communicate on the internal network. </p>
 
 <!--
  ```diff
